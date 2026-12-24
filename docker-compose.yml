@@ -1,0 +1,17 @@
+services:
+  incidentlens:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-offline}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      DASHBOARD_URL: ${DASHBOARD_URL:-http://localhost:8000}
+    volumes:
+      - incidentlens-data:/data
+
+volumes:
+  incidentlens-data:
